@@ -1,6 +1,23 @@
+
 import neonMarketImage from "@assets/generated_images/Neon_signs_night_market_6f25274b.png";
 
 const STORE_URL = "https://gutshotkitchen-shop.fourthwall.com";
+
+// Generate unique tracking URLs for Fourthwall
+const getStoreUrl = (content, productSlug = "") => {
+  const url = new URL(
+    productSlug
+      ? `${STORE_URL}/products/${productSlug}`
+      : STORE_URL
+  );
+
+  url.searchParams.set("utm_source", "website");
+  url.searchParams.set("utm_medium", "referral");
+  url.searchParams.set("utm_campaign", "merch_drop");
+  url.searchParams.set("utm_content", content);
+
+  return url.toString();
+};
 
 const products = [
   {
@@ -55,12 +72,20 @@ const products = [
 
 export default function Merch() {
   return (
-    <section className="section-blend relative py-20 md:py-32 px-6 overflow-hidden" data-testid="section-merch">
+    <section
+      className="section-blend relative py-20 md:py-32 px-6 overflow-hidden"
+      data-testid="section-merch"
+    >
       <div className="absolute inset-0 bg-gradient-teal"></div>
+
       <div
         className="absolute inset-0 bg-cover bg-center opacity-[0.03]"
-        style={{ backgroundImage: `url(${neonMarketImage})`, filter: 'blur(10px)' }}
+        style={{
+          backgroundImage: `url(${neonMarketImage})`,
+          filter: "blur(10px)",
+        }}
       ></div>
+
       <div className="absolute inset-0 lantern-glow opacity-50"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
@@ -68,6 +93,7 @@ export default function Merch() {
           <h2 className="font-display text-5xl md:text-7xl uppercase tracking-wider text-white neon-text mb-6">
             Merch Drop
           </h2>
+
           <p className="text-lg text-white/70 max-w-3xl mx-auto">
             Rep the rebellion. Gear inspired by fire, fermentation, and street culture.
           </p>
@@ -77,7 +103,10 @@ export default function Merch() {
           {products.map((product) => (
             <a
               key={product.id}
-              href={`${STORE_URL}/products/${product.slug}`}
+              href={getStoreUrl(
+                `product_${product.slug}`,
+                product.slug
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="group overflow-hidden rounded-md bg-black/40 border border-white/10 hover:border-accent/50 transition-all duration-300 block"
@@ -91,13 +120,16 @@ export default function Merch() {
                   data-testid={`img-product-${product.id}`}
                 />
               </div>
+
               <div className="p-6">
                 <h3 className="font-display text-xl uppercase tracking-wide text-white mb-2">
                   {product.name}
                 </h3>
+
                 <p className="text-sm text-white/60 mb-3">
                   {product.description}
                 </p>
+
                 <p className="font-display text-2xl glow-pink">
                   {product.price}
                 </p>
@@ -111,12 +143,14 @@ export default function Merch() {
             <h3 className="font-display text-2xl uppercase tracking-wide glow-yellow mb-4">
               Visit the Store
             </h3>
+
             <p className="text-white/70 mb-6">
               Wear the hunt. Gear for those who cook with fire.
             </p>
+
             <div className="flex justify-center">
               <a
-                href={STORE_URL}
+                href={getStoreUrl("shop_now_button")}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="button-notify-me"
