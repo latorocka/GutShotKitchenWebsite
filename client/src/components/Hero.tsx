@@ -19,10 +19,9 @@ export default function Hero() {
           data-testid="img-logo"
         />
 
-        <p font-display text-3xl md:text-5xl glow-ember mb-6 tracking-wide">
-          Trophies aren't on walls — they're on plates.
-        </p>
-
+        <p className="font-display text-3xl md:text-5xl glow-ember mb-6 tracking-wide">
+  Trophies aren't on walls — they're on plates.
+</p>
         <p className="font-display text-2xl md:text-3xl glow-yellow mb-12 max-w-2xl mx-auto">
           Where preservation meets street chaos
         </p>
